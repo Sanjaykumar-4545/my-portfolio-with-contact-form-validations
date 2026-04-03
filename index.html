@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>My Portfolio</h1>
+    <p>Creative Developer | Designer | Freelancer</p>
+</header>
+
+<nav>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<section id="about">
+    <h2>About Me</h2>
+    <p>I am SANJAYKUMAR S i'm  a Passionate web developer who loves building colorful and interactive websites.</p>
+</section>
+
+<section id="projects">
+    <h2>Projects</h2>
+    <div class="project-card">Book My Show</div>
+    <div class="project-card"> Redbus</div>
+    <div class="project-card"> Swiggy</div>
+</section>
+
+<section id="contact">
+    <h2>Contact Me</h2>
+
+    <form id="contactForm" onsubmit="return validateForm()">
+        <input type="text" id="name" placeholder="Your Name">
+        <span class="error" id="nameError"></span>
+
+        <input type="email" id="email" placeholder="Your Email">
+        <span class="error" id="emailError"></span>
+
+        <textarea id="message" placeholder="Your Message"></textarea>
+        <span class="error" id="messageError"></span>
+
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+
+<footer>
+    <p>© 2026 My Portfolio</p>
+</footer>
+
+<script>
+function validateForm() {
+    let valid = true;
+
+    // Clear previous errors
+    document.getElementById("nameError").innerText = "";
+    document.getElementById("emailError").innerText = "";
+    document.getElementById("messageError").innerText = "";
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let message = document.getElementById("message").value.trim();
+
+    // Name validation
+    if (name === "") {
+        document.getElementById("nameError").innerText = "Name is required";
+        valid = false;
+    }
+
+    // Email validation
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if (email === "") {
+        document.getElementById("emailError").innerText = "Email is required";
+        valid = false;
+    } else if (!email.match(emailPattern)) {
+        document.getElementById("emailError").innerText = "Invalid email format";
+        valid = false;
+    }
+
+    // Message validation
+    if (message === "") {
+        document.getElementById("messageError").innerText = "Message cannot be empty";
+        valid = false;
+    }
+
+    return valid;
+}
+</script>
+
+</body>
+</html>
